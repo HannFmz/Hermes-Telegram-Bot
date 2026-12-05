@@ -1,0 +1,13 @@
+# Same as: docker run -d --name hermes --restart unless-stopped -v hermes-data:/opt/data nousresearch/hermes-agent gateway run
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes
+    command: gateway run
+    restart: unless-stopped
+    volumes:
+      - hermes-data:/opt/data
+
+volumes:
+  hermes-data:
+    external: true # reuse the volume made by the setup wizard; it holds the keys and settings

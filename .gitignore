@@ -1,0 +1,7 @@
+# Secrets and bot data stay in the hermes-data volume, never here
+.env
+*.env
+auth.json
+hermes-data/
+*.db
+*.db-*
